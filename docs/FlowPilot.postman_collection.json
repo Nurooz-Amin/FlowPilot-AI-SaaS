@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "FlowPilot AI API",
+    "description": "Core requests for the FlowPilot multi-tenant SaaS API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8000/api"},
+    {"key": "accessToken", "value": ""},
+    {"key": "refreshToken", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login demo owner",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"email\": \"owner@flowpilot.local\",\n  \"password\": \"FlowPilot123!\"\n}"},
+            "url": "{{baseUrl}}/auth/token/"
+          }
+        },
+        {
+          "name": "Current user",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}],
+            "url": "{{baseUrl}}/auth/me/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Business",
+      "item": [
+        {
+          "name": "Dashboard",
+          "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": "{{baseUrl}}/dashboard/"}
+        },
+        {
+          "name": "Customers",
+          "request": {"method": "GET", "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}], "url": "{{baseUrl}}/customers/"}
+        },
+        {
+          "name": "Create lead",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"name\": \"New Prospect\",\n  \"email\": \"prospect@example.com\",\n  \"status\": \"NEW\",\n  \"estimated_value\": 5000,\n  \"probability\": 20\n}"},
+            "url": "{{baseUrl}}/leads/"
+          }
+        },
+        {
+          "name": "Ask AI assistant",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Authorization", "value": "Bearer {{accessToken}}"}, {"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\n  \"message\": \"Summarize our current business health\"\n}"},
+            "url": "{{baseUrl}}/ai/chat/"
+          }
+        }
+      ]
+    }
+  ]
+}

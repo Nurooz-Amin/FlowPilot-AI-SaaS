@@ -1,0 +1,44 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+.pytest_cache/
+.coverage
+htmlcov/
+media/
+staticfiles/
+node_modules/
+dist/
+.DS_Store
+!backend/**/migrations/__init__.py
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+service_account.json
+**/service_account.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+backend/staticfiles/
+backend/media/
+
+# React
+frontend/node_modules/
+frontend/dist/
+
+# Database and backups
+*.sqlite3
+*.sql
+postgres_data/
+redis_data/
+
+# macOS and editors
+.DS_Store
+.vscode/
+.idea/
