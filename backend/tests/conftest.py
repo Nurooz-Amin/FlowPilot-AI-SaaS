@@ -17,3 +17,9 @@ def user(company):
 @pytest.fixture
 def api_client(user):
     client = APIClient(); client.force_authenticate(user=user); return client
+
+
+@pytest.fixture
+def owner_user(company):
+    """Return the owner belonging to the test company."""
+    return User.objects.get(pk=company.owner_id)
